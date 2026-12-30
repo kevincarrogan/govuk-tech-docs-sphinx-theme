@@ -1,7 +1,7 @@
 [project]
 name = "govuk-tech-docs-sphinx-theme"
 version = "1.0.0"
-description = "A Sphinx theme to replicate the GOV.UK Tech Docs Template."
+description = "A Sphinx theme that brings the GOV.UK Design System to Sphinx."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]

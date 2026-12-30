@@ -81,6 +81,13 @@ tests, enter the following command in your terminal:
 just test
 ```
 
+There are also [screenshot tests, which need Docker][docs-screenshots]. To run them, enter
+the following command in your terminal:
+
+```shell
+just test-screenshots
+```
+
 ### Code coverage
 
 [Code coverage of Python scripts is measured using the `coverage` Python
@@ -109,6 +116,7 @@ documentation][docs-write-sphinx-documentation], and build it into a searchable 
 [coverage]: https://coverage.readthedocs.io/
 [docs-pre-commit-hooks]: ./pre_commit_hooks.md
 [docs-pre-commit-hooks-secrets-definition]: ./pre_commit_hooks.md#definition-of-a-secret-according-to-detect-secrets
+[docs-screenshots]: ./theme_development.md#testing-the-theme
 [docs-updating-gitignore]: ./updating_gitignore.md
 [docs-write-sphinx-documentation]: ./writing_sphinx_documentation.md
 [email]: mailto:gds-data-science@digital.cabinet-office.gov.uk

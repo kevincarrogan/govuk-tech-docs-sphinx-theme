@@ -96,8 +96,17 @@ Government 3.0 licence.
 
 ### `package.json` and `package-lock.json`
 
-The Node packages that build the theme's CSS and JavaScript, and a lock file with their
-exact versions. [See the theme development guide][docs-theme-dev].
+The Node packages that build the theme's CSS and JavaScript and take the screenshots, and
+a lock file with their exact versions. [See the theme development guide][docs-theme-dev].
+
+### `playwright.config.js`
+
+The configuration for [Playwright, which compares screenshots of a page][playwright]. To
+run it, start Docker, then enter the following command:
+
+```shell
+just test-screenshots
+```
 
 ### `pyproject.toml`
 
@@ -159,6 +168,7 @@ The configuration for [Vite, which builds the theme's CSS and JavaScript][vite].
 [docs-theme-dev]: ../contributor_guide/theme_development.md
 [docs-updating-gitignore]: ../contributor_guide/updating_gitignore.md
 [just]: https://just.systems/
+[playwright]: https://playwright.dev/
 [ruff]: https://docs.astral.sh/ruff/
 [stb]: https://sphinx-theme-builder.readthedocs.io/
 [uv]: https://docs.astral.sh/uv/

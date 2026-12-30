@@ -57,7 +57,7 @@ h1 {
 
 Extend a Design System class where there is one, rather than copying its styles.
 
-## Testing the HTML
+## Testing the theme
 
 The tests compare pages built with the theme with saved copies of their HTML. If you change
 the HTML on purpose, update the copies, then check the differences in Git before you commit
@@ -67,7 +67,20 @@ them:
 just test --snapshot-update
 ```
 
-The tests don't check how a page looks, so look at it in a browser as well.
+To check how a page looks, compare it with saved screenshots. This needs Docker, so it's
+separate from the other tests and from `just check`. GitHub runs it for every change:
+
+```shell
+just test-screenshots
+```
+
+If a test fails, open `playwright-report/index.html` to see the differences. If you change
+how the page looks on purpose, update the pictures, then look at them before you commit
+them:
+
+```shell
+just test-screenshots --update-snapshots
+```
 
 ## GOV.UK Design System components
 

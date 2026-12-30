@@ -39,6 +39,15 @@ coverage *args:
     uv run coverage html
     uv run coverage xml
 
+# Compare pictures of a page with the saved ones (needs Docker)
+[group('quality')]
+[positional-arguments]
+test-screenshots *args: _assets
+    rm -rf tests/screenshots/_build
+    uv run sphinx-build -q -b html tests/roots/test-page tests/screenshots/_build
+    docker run --rm --init --ipc=host -e CI -v "$PWD:/work" -w /work \
+        "mcr.microsoft.com/playwright:v$(just _playwright-version)-noble" node_modules/.bin/playwright test "$@"
+
 # Run every linter
 [group('quality')]
 [positional-arguments]
@@ -64,6 +73,7 @@ check: format-check lint test docs build
 [group('quality')]
 clean:
     rm -rf .venv .nodeenv node_modules .pytest_cache .ruff_cache dist docs/_build htmlcov .coverage coverage.xml
+    rm -rf tests/screenshots/_build test-results playwright-report
     rm -rf src/govuk_tech_docs_sphinx_theme/theme/govuk_tech_docs_sphinx_theme/static
     find . -name __pycache__ -type d -prune -exec rm -rf {} +
 
@@ -106,6 +116,11 @@ docs: _clean-docs _assets
 [group('docs')]
 docs-links: _clean-docs
     uv run sphinx-build -b linkcheck docs docs/_build
+
+# The Docker image and the npm package must be the same version
+[private]
+_playwright-version:
+    @.nodeenv/bin/node -p "require('@playwright/test/package.json').version"
 
 [private]
 _assets:

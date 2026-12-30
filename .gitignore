@@ -3,6 +3,11 @@
 node_modules/
 src/govuk_tech_docs_sphinx_theme/theme/govuk_tech_docs_sphinx_theme/static/
 
+# Screenshot tests
+tests/screenshots/_build/
+test-results/
+playwright-report/
+
 # Created by https://www.toptal.com/developers/gitignore/api/vim,venv,pydev,linux,macos,flask,dotenv,django,direnv,python,windows,virtualenv,pycharm+all,visualstudio,jupyternotebooks,visualstudiocode
 # Edit at https://www.toptal.com/developers/gitignore?templates=vim,venv,pydev,linux,macos,flask,dotenv,django,direnv,python,windows,virtualenv,pycharm+all,visualstudio,jupyternotebooks,visualstudiocode
 
