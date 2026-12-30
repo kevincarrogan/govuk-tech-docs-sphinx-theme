@@ -7,7 +7,6 @@ structure is explained here:
 :maxdepth: 2
 ./docs.md
 ./govuk_tech_docs_sphinx_theme.md
-./source.md
 ./tests.md
 ```
 
@@ -39,6 +38,11 @@ export DIR_DATA_EXTERNAL=$DIR_DATA/external    # fine for Python users only
 export DIR-DATA-EXTERNAL=$DIR_DATA/external    # will break the `sed` command!
 ```
 
+### `.gitattributes`
+
+Settings for how Git handles particular files. It keeps the line endings of the test
+snapshots the same on every operating system.
+
 ### `.gitignore`
 
 A `.gitignore` file to ignore certain files and folders from this Git repository. [See
@@ -58,11 +62,6 @@ The Python version that `uv` uses for the local virtual environment.
 conjunction with `pre-commit`, `detect-secrets` prevents secrets from being committed
 to the repository. The baseline file flags secret-like data that the user deliberately
 wishes to commit the to repository.
-
-### `build_alphagov_tech_docs_template.sh`
-
-A shell script to get a built version of the latest GOV.UK Tech Docs template; the
-[contributor guide contains instructions to run this script][docs-theme-dev-shell].
 
 ### `CODE_OF_CONDUCT.md`
 
@@ -95,11 +94,17 @@ documentation. Additional third-party component licences are stated in this `LIC
 file. The documentation is © Crown copyright and available under the terms of the Open
 Government 3.0 licence.
 
+### `package.json` and `package-lock.json`
+
+The Node packages that build the theme's CSS and JavaScript, and a lock file with their
+exact versions. [See the theme development guide][docs-theme-dev].
+
 ### `pyproject.toml`
 
 A file containing Python project settings. This includes configuration settings for:
 
 - [`uv`; see their documentation for further guidance][uv]
+- [Sphinx Theme Builder, which builds and packages the theme][stb]
 - [`ruff`](#ruff)
 - [`pytest`](#pytest)
 - [Code coverage](#code-coverage)
@@ -143,12 +148,18 @@ An overview of the Git repository, including all necessary instructions to run t
 A lock file containing the packages and exact versions to replicate the `uv` environment
 that this code was developed in.
 
+### `vite.config.js`
+
+The configuration for [Vite, which builds the theme's CSS and JavaScript][vite].
+
 [code-of-conduct]:../contributor_guide/CODE_OF_CONDUCT.md
 [detect-secrets]: https://github.com/Yelp/detect-secrets
 [direnv]: https://direnv.net/
 [docs-pre-commit-hooks]: ../contributor_guide/pre_commit_hooks.md
-[docs-theme-dev-shell]: ../contributor_guide/theme_development.md#comparing-with-govuk-tech-docs-template
+[docs-theme-dev]: ../contributor_guide/theme_development.md
 [docs-updating-gitignore]: ../contributor_guide/updating_gitignore.md
 [just]: https://just.systems/
 [ruff]: https://docs.astral.sh/ruff/
+[stb]: https://sphinx-theme-builder.readthedocs.io/
 [uv]: https://docs.astral.sh/uv/
+[vite]: https://vite.dev/

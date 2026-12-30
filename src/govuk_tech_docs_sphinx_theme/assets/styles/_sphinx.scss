@@ -1,0 +1,58 @@
+// Sphinx writes plain HTML elements, but GOV.UK Frontend styles its own classes. This
+// gives the plain elements the matching GOV.UK styles. `:where` keeps these rules weaker
+// than any GOV.UK class, so GOV.UK components in the content keep their own styles.
+@use "govuk-frontend";
+
+:where(.govuk-main-wrapper) {
+  h1 {
+    @extend .govuk-heading-xl;
+  }
+
+  h2 {
+    @extend .govuk-heading-l;
+  }
+
+  h3 {
+    @extend .govuk-heading-m;
+  }
+
+  h4,
+  h5,
+  h6 {
+    @extend .govuk-heading-s;
+  }
+
+  p {
+    @extend .govuk-body;
+  }
+
+  a {
+    @extend .govuk-link;
+  }
+
+  ul {
+    @extend .govuk-list;
+    @extend .govuk-list--bullet;
+  }
+
+  ol {
+    @extend .govuk-list;
+    @extend .govuk-list--number;
+  }
+
+  // Sphinx wraps the text of each list item in a paragraph
+  li > p {
+    margin-bottom: 0;
+  }
+}
+
+// Only show the link to a heading when someone points at the heading or tabs to the link.
+// Opacity keeps it in the tab order, which hiding it would not.
+.headerlink {
+  opacity: 0;
+
+  :is(h1, h2, h3, h4, h5, h6):hover > &,
+  &:focus {
+    opacity: 1;
+  }
+}

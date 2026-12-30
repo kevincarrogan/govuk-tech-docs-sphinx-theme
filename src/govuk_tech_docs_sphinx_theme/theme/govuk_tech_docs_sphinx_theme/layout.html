@@ -1,0 +1,29 @@
+{% extends "govuk_frontend_jinja/template.html" %}
+
+{% set htmlLang = language %}
+{% set assetPath = pathto("_static", 1) %}
+{% set serviceName = project|e %}
+{% set serviceUrl = pathto(root_doc)|e %}
+
+{% block pageTitle %}{{ title|striptags|e }} - {{ project|e }}{% endblock %}
+
+{% block head %}
+    {%- block css %}
+    {%- for css in css_files %}
+    {{ css_tag(css) }}
+    {%- endfor %}
+    {%- endblock %}
+    {%- block scripts %}
+    {%- for js in script_files %}
+    {{ js_tag(js) }}
+    {%- endfor %}
+    <script src="{{ pathto('_static/scripts/govuk-tech-docs-sphinx-theme.js', 1) }}" defer></script>
+    {%- endblock %}
+    {%- block extrahead %}{% endblock %}
+{% endblock %}
+
+{% block govukHeader %}{{ govukHeader({'homepageUrl': 'https://www.gov.uk'}) }}{% endblock %}
+
+{% block content %}{% block body %}{% endblock %}{% endblock %}
+
+{% block govukFooter %}{{ govukFooter({}) }}{% endblock %}

@@ -1,0 +1,13 @@
+{
+  "name": "govuk-tech-docs-sphinx-theme",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build"
+  },
+  "devDependencies": {
+    "govuk-frontend": "6.3.0",
+    "sass": "^1.109.0",
+    "vite": "^8.4.6"
+  }
+}

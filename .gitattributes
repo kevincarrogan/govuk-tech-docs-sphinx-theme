@@ -1,0 +1,2 @@
+# Snapshots are compared exactly, so keep the same line endings on every system
+tests/__snapshots__/** text eol=lf

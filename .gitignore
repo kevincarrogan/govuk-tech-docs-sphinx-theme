@@ -1,3 +1,8 @@
+# Theme build
+.nodeenv/
+node_modules/
+src/govuk_tech_docs_sphinx_theme/theme/govuk_tech_docs_sphinx_theme/static/
+
 # Created by https://www.toptal.com/developers/gitignore/api/vim,venv,pydev,linux,macos,flask,dotenv,django,direnv,python,windows,virtualenv,pycharm+all,visualstudio,jupyternotebooks,visualstudiocode
 # Edit at https://www.toptal.com/developers/gitignore?templates=vim,venv,pydev,linux,macos,flask,dotenv,django,direnv,python,windows,virtualenv,pycharm+all,visualstudio,jupyternotebooks,visualstudiocode
 
@@ -853,15 +858,8 @@ MigrationBackup/
 
 ### GOV.UK Tech Docs Sphinx Theme ###
 
-# Ignore the contents of the `source` folder, except for the `README.md` file
-source/*
-!source/README.md
-
-# Ignore the contents of the `source` sub-folders, except for the `.template_version` file; adapted from
-# https://stackoverflow.com/a/20652768
-!source/**/
-source/alphagov-tech-docs-template/*
-!source/alphagov-tech-docs-template/.template_version
+# Keep the theme's scripts, which the virtual environment rules above would ignore
+!src/govuk_tech_docs_sphinx_theme/assets/scripts/
 
 # Ignore the `docs/reference/api` folder
 docs/reference/api/*

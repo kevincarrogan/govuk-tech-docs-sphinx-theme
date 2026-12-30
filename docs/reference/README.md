@@ -14,7 +14,6 @@ functions and methods. All classes and functions exposed in
 .. autosummary::
     :toctree: api/
 
-    add_js_files
     setup
 
 ```

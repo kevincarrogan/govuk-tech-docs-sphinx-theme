@@ -1,0 +1,4 @@
+@use "govuk-frontend" with (
+  $govuk-assets-path: "/"
+);
+@use "sphinx";

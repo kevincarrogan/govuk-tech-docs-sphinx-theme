@@ -10,6 +10,7 @@ authors = [
 ]
 requires-python = ">=3.12"
 dependencies = [
+    "govuk-frontend-jinja>=4.1,<5",
     "sphinx>=9.1",
 ]
 keywords = ["sphinx", "theme"]
@@ -25,8 +26,13 @@ Repository = "https://github.com/ukgovdatascience/govuk-tech-docs-sphinx-theme"
 Documentation = "https://ukgovdatascience.github.io/govuk-tech-docs-sphinx-theme"
 
 [build-system]
-requires = ["uv_build>=0.12.23,<0.13.0"]
-build-backend = "uv_build"
+requires = ["sphinx-theme-builder>=0.3.2"]
+build-backend = "sphinx_theme_builder"
+
+[tool.sphinx-theme-builder]
+node-version = "24.24.0"
+theme-name = "govuk_tech_docs_sphinx_theme"
+additional-compiled-static-assets = ["fonts/", "images/", "manifest.json"]
 
 # `coverage` configurations
 [tool.coverage.run]
@@ -73,5 +79,7 @@ dev = [
     "pytest>=9.2.0",
     "pytest-mock>=3.17.0",
     "ruff>=0.17.8",
+    "sphinx-theme-builder[cli]>=0.3.2",
+    "syrupy>=8.0.2",
     "toml>=0.10.2",
 ]

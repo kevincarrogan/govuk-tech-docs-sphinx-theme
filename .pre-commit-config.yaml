@@ -9,8 +9,10 @@ repos:
         args: [ "--maxkb=5120" ]
       - id: end-of-file-fixer
         name: Check for a blank line at the end of scripts (auto-fixes)
+        exclude: ^tests/__snapshots__/
       - id: trailing-whitespace
         name: Check for trailing whitespaces (auto-fixes)
+        exclude: ^tests/__snapshots__/
   # These run the `ruff` version in `uv.lock`, so `pre-commit` and `just` always agree
   - repo: local
     hooks:
@@ -30,4 +32,4 @@ repos:
       - id: detect-secrets
         name: detect-secrets - Detect secrets in staged code
         args: [ "--baseline", ".secrets.baseline" ]
-        exclude: .*/tests/.*|^uv\.lock$
+        exclude: .*/tests/.*|^uv\.lock$|^package-lock\.json$

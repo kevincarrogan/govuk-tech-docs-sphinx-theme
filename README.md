@@ -1,6 +1,15 @@
 # GOV.UK Tech Docs Sphinx Theme
 
-A Sphinx theme to replicate the GOV.UK Tech Docs Template.
+A Sphinx theme that brings the [GOV.UK Design System][govuk-design] to Sphinx. It builds
+pages from [GOV.UK Frontend][govuk-frontend], and is for documentation on GOV.UK only,
+because it uses the GOV.UK header, logo and font.
+
+**This theme is being rebuilt.** Pages have the GOV.UK header, footer and text styles. The
+sidebar, search, accessibility statement link, organisation, phase, and links to your
+repository don't work yet. Tables, code blocks, and the theme's own components don't look
+right yet either.
+
+The version on the Python Package Index is from before the rebuild.
 
 ```{warning}
 
@@ -138,6 +147,7 @@ project][govcookiecutter].
 [govcookiecutter]: https://github.com/ukgovdatascience/govcookiecutter
 [govuk-accessibility]: https://www.gov.uk/guidance/accessibility-requirements-for-public-sector-websites-and-apps
 [govuk-design]: https://design-system.service.gov.uk/
+[govuk-frontend]: https://frontend.design-system.service.gov.uk/
 [govuk-example-accessibility]: https://www.gov.uk/government/publications/sample-accessibility-statement/sample-accessibility-statement-for-a-fictional-public-sector-website
 [license]: https://github.com/ukgovdatascience/govuk-tech-docs-sphinx-theme/blob/main/LICENSE
 [myst]: https://myst-parser.readthedocs.io/en/latest/
