@@ -1,8 +1,10 @@
-from govuk_tech_docs_sphinx_theme import add_js_files
 from pathlib import Path
 from typing import List
 from unittest.mock import MagicMock, call
+
 import pytest
+
+from govuk_tech_docs_sphinx_theme import add_js_files
 
 # Define the input file path list for the test case
 args_test_add_js_files = [

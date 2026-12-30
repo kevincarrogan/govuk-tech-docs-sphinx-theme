@@ -39,11 +39,6 @@ export DIR_DATA_EXTERNAL=$DIR_DATA/external    # fine for Python users only
 export DIR-DATA-EXTERNAL=$DIR_DATA/external    # will break the `sed` command!
 ```
 
-### `.flake8`
-
-A configuration file for the `flake8` Python package that provides linting. This file
-is based on the [common configuration described in the GDS Way][gds-way-flake8].
-
 ### `.gitignore`
 
 A `.gitignore` file to ignore certain files and folders from this Git repository. [See
@@ -52,6 +47,10 @@ the contributor guide to modift the `.gitignore` file][docs-updating-gitignore].
 ### `.pre-commit-config.yaml`
 
 [A pre-commit hook configuration file][docs-pre-commit-hooks].
+
+### `.python-version`
+
+The Python version that `uv` uses for the local virtual environment.
 
 ### `.secrets.baseline`
 
@@ -78,6 +77,16 @@ File to contain shared fixture functions for the `pytest` tests in the `tests` f
 
 The contributing guidelines for this project.
 
+### `justfile`
+
+The `justfile` contains a set of commands, called recipes, for the [`just` command
+runner][just]. To list them, run the following command at the top-level of the Git
+repository.
+
+```shell
+just
+```
+
 ### `LICENSE`
 
 The licence for this project. Unless stated otherwise, the codebase is released under
@@ -86,32 +95,23 @@ documentation. Additional third-party component licences are stated in this `LIC
 file. The documentation is © Crown copyright and available under the terms of the Open
 Government 3.0 licence.
 
-### `Makefile`
-
-The `Makefile` contains a set of commands for the `make` utility. Run the `help`
-command for further information at the top-level of the Git repository.
-
-```shell
-poetry run make help
-```
-
-### `poetry.lock`
-
-A lock file containing the packages and exact versions to replicate the Poetry
-environment that this code was developed in.
-
 ### `pyproject.toml`
 
 A file containing Python project settings. This includes configuration settings for:
 
-- [`poetry`; see their documentation for further guidance][poetry]
-- [`isort`](#isort)
+- [`uv`; see their documentation for further guidance][uv]
+- [`ruff`](#ruff)
 - [`pytest`](#pytest)
 - [Code coverage](#code-coverage)
 
-#### `isort`
+#### `ruff`
 
-Python imports are arranged according to the [specification defined by `black`][black].
+[`ruff` lints and formats the Python code, and sorts its imports][ruff]. To format the
+code, enter the following command:
+
+```shell
+just format
+```
 
 #### `pytest`
 
@@ -119,7 +119,7 @@ To run the tests within the `tests` folder using the `pytest` Python package, en
 the following command:
 
 ```shell
-pytest
+just test
 ```
 
 #### Code coverage
@@ -128,7 +128,7 @@ To run code coverage using the `coverage` Python package with `pytest`, enter th
 following command:
 
 ```shell
-poetry run make coverage_html
+just coverage
 ```
 
 A code coverage report in HTML will be produced on the code in the `src` folder. This
@@ -138,12 +138,17 @@ HTML report can be accessed at `htmlcov/index.html`.
 
 An overview of the Git repository, including all necessary instructions to run the code.
 
-[black]: https://black.readthedocs.io/en/stable/
+### `uv.lock`
+
+A lock file containing the packages and exact versions to replicate the `uv` environment
+that this code was developed in.
+
 [code-of-conduct]:../contributor_guide/CODE_OF_CONDUCT.md
 [detect-secrets]: https://github.com/Yelp/detect-secrets
 [direnv]: https://direnv.net/
 [docs-pre-commit-hooks]: ../contributor_guide/pre_commit_hooks.md
 [docs-theme-dev-shell]: ../contributor_guide/theme_development.md#comparing-with-govuk-tech-docs-template
 [docs-updating-gitignore]: ../contributor_guide/updating_gitignore.md
-[gds-way-flake8]: https://gds-way.cloudapps.digital/manuals/programming-languages/python/python.html#common-configuration
-[poetry]: https://python-poetry.org/
+[just]: https://just.systems/
+[ruff]: https://docs.astral.sh/ruff/
+[uv]: https://docs.astral.sh/uv/

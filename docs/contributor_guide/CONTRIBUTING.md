@@ -12,18 +12,20 @@ we'd be happy to help!
 
 To start contributing, first make sure your system meets these requirements:
 
-1. Python 3.6.1+ installed
-2. [`poetry` installed; see their documentation for instructions][poetry-install]
+1. [`uv` installed; see their documentation for instructions][uv-install]
+2. [`just` installed; see their documentation for instructions][just-install]
+
+This project supports Python 3.12 and above. If you do not have a suitable version, `uv`
+will install one for you.
 
 Then install the required Python packages, and Git pre-commit hooks using:
 
 ```shell
-poetry run make dependencies
+just setup
 ```
 
-It is better to use the above `make` command, rather than `poetry install` and
-`poetry run pre-commit install`. This `make` command will ensures your pre-commit hooks
-are up-to-date with any changes made.
+It is better to use the above command, rather than `uv sync` on its own, as it also sets
+up your pre-commit hooks. To see all the available commands, run `just`.
 
 The pre-commit hooks are a security feature to ensure, for example, no secrets[^1], and
 large data files, are accidentally committed into the repository. [For more information
@@ -52,7 +54,7 @@ approved review.
 ### Python
 
 For Python code, [we follow the GDS Way Python style guide][gds-way-python] with a line
-length of 88; the flake8 pre-commit hook should help with this!
+length of 88; the `ruff` pre-commit hooks should help with this!
 
 ### Markdown
 
@@ -76,7 +78,7 @@ strictly enforced in all cases, for example with long hyperlinks.
 tests, enter the following command in your terminal:
 
 ```shell
-pytest
+just test
 ```
 
 ### Code coverage
@@ -89,7 +91,7 @@ To run code coverage, and view it as an HTML report, enter the following command
 your terminal:
 
 ```shell
-poetry run make coverage_html
+just coverage
 ```
 
 The HTML report can be accessed at `htmlcov/index.html`.
@@ -113,6 +115,7 @@ documentation][docs-write-sphinx-documentation], and build it into a searchable 
 [gds-way]: https://gds-way.cloudapps.digital/
 [gds-way-git]: https://gds-way.cloudapps.digital/standards/source-code.html
 [gds-way-python]: https://gds-way.cloudapps.digital/manuals/programming-languages/python/python.html#python-style-guide
+[just-install]: https://just.systems/man/en/packages.html
 [myst]: https://myst-parser.readthedocs.io/
-[poetry-install]: https://python-poetry.org/docs/
 [pytest]: https://docs.pytest.org/
+[uv-install]: https://docs.astral.sh/uv/getting-started/installation/

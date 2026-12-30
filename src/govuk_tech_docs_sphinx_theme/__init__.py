@@ -1,15 +1,16 @@
 from functools import partial
+from pathlib import Path
+from typing import List
+
 from govuk_tech_docs_sphinx_theme.components.notification_banner import (
     NotificationBanner,
 )
 from govuk_tech_docs_sphinx_theme.components.warning_text import WarningText
-from pathlib import Path
-from typing import List
 
 try:
-    from importlib.metadata import version, PackageNotFoundError
+    from importlib.metadata import PackageNotFoundError, version
 except ImportError:
-    from importlib_metadata import version, PackageNotFoundError
+    from importlib_metadata import PackageNotFoundError, version
 
 __all__ = ["add_js_files", "setup", "NotificationBanner", "WarningText"]
 

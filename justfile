@@ -1,0 +1,90 @@
+default:
+    @just --list --unsorted
+
+# First-time bootstrap: dependencies and git hooks
+[group('setup')]
+setup: install
+    uv run pre-commit install
+
+# Install dependencies from the lockfile
+[group('setup')]
+install:
+    uv sync --locked
+
+# Build the wheel and sdist into dist/
+[group('dev')]
+build:
+    uv build
+
+# Run the test suite
+[group('quality')]
+[positional-arguments]
+test *args:
+    uv run pytest "$@"
+
+# Run the test suite with terminal, HTML and XML coverage reports
+[group('quality')]
+[positional-arguments]
+coverage *args:
+    uv run coverage run -m pytest "$@"
+    uv run coverage report
+    uv run coverage html
+    uv run coverage xml
+
+# Run every linter
+[group('quality')]
+[positional-arguments]
+lint *args:
+    uv run pre-commit run --all-files "$@"
+
+# Format in place
+[group('quality')]
+format:
+    uv run ruff format
+    uv run ruff check --select I --fix
+
+# Verify formatting
+[group('quality')]
+format-check:
+    uv run ruff format --check
+
+# The CI gate
+[group('quality')]
+check: format-check lint test docs build
+
+# Remove build output, caches and the local env
+[group('quality')]
+clean:
+    rm -rf .venv .pytest_cache .ruff_cache dist docs/_build htmlcov .coverage coverage.xml
+    find . -name __pycache__ -type d -prune -exec rm -rf {} +
+
+# Add Python dependencies
+[group('deps')]
+[positional-arguments]
+add +pkgs:
+    uv add "$@"
+
+# Remove Python dependencies
+[group('deps')]
+[positional-arguments]
+remove +pkgs:
+    uv remove "$@"
+
+# Refresh the lockfile
+[group('deps')]
+lock:
+    uv lock
+
+# Build the documentation from scratch into docs/_build
+[group('docs')]
+docs: _clean-docs
+    uv run sphinx-build -b html docs docs/_build
+
+# Check the external links in the documentation
+[group('docs')]
+docs-links: _clean-docs
+    uv run sphinx-build -b linkcheck docs docs/_build
+
+[private]
+_clean-docs:
+    rm -rf docs/_build

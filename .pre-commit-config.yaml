@@ -11,28 +11,23 @@ repos:
         name: Check for a blank line at the end of scripts (auto-fixes)
       - id: trailing-whitespace
         name: Check for trailing whitespaces (auto-fixes)
-  - repo: https://github.com/pycqa/isort
-    rev: 5.8.0
+  # These run the `ruff` version in `uv.lock`, so `pre-commit` and `just` always agree
+  - repo: local
     hooks:
-      - id: isort
-        name: isort - Sort Python imports (auto-fixes)
-        types: [ cython, pyi, python ]
-        args: [ "--profile", "black", "--filter-files" ]
-  - repo: https://github.com/psf/black
-    rev: 21.5b2 # Replace by any tag/version: https://github.com/psf/black/tags
-    hooks:
-      - id: black
-        name: black - consistent Python code formatting (auto-fixes)
-        language_version: python # Should be a command that runs python3.6+
-  - repo: https://gitlab.com/pycqa/flake8
-    rev: 3.9.2
-    hooks:
-      - id: flake8
-        name: flake8 - Python linting
+      - id: ruff-check
+        name: ruff check - Python linting and import sorting (auto-fixes)
+        entry: uv run ruff check --fix
+        language: system
+        types_or: [ python, pyi ]
+      - id: ruff-format
+        name: ruff format - consistent Python code formatting (auto-fixes)
+        entry: uv run ruff format
+        language: system
+        types_or: [ python, pyi ]
   - repo: https://github.com/Yelp/detect-secrets
-    rev: v1.0.3
+    rev: v1.5.0
     hooks:
       - id: detect-secrets
         name: detect-secrets - Detect secrets in staged code
         args: [ "--baseline", ".secrets.baseline" ]
-        exclude: .*/tests/.*|^poetry\.lock$
+        exclude: .*/tests/.*|^uv\.lock$

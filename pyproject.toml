@@ -1,40 +1,32 @@
-# `poetry` configurations
-[tool.poetry]
+[project]
 name = "govuk-tech-docs-sphinx-theme"
 version = "1.0.0"
 description = "A Sphinx theme to replicate the GOV.UK Tech Docs Template."
-authors = ["ukgovdatascience <gds-data-science@digital.cabinet-office.gov.uk>"]
-license = "MIT"
 readme = "README.md"
-homepage = "https://github.com/ukgovdatascience/govuk-tech-docs-sphinx-theme"
-repository = "https://github.com/ukgovdatascience/govuk-tech-docs-sphinx-theme"
-documentation = "https://ukgovdatascience.github.io/govuk-tech-docs-sphinx-theme"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+    { name = "ukgovdatascience", email = "gds-data-science@digital.cabinet-office.gov.uk" },
+]
+requires-python = ">=3.12"
+dependencies = [
+    "sphinx>=9.1",
+]
 keywords = ["sphinx", "theme"]
 classifiers = [
     "Framework :: Sphinx",
     "Framework :: Sphinx :: Theme",
     "Operating System :: OS Independent",
 ]
-include = [
-    "LICENSE",
-]
 
-[tool.poetry.dependencies]
-python = "^3.6.1"
-Sphinx = "^4.0.2"
-
-[tool.poetry.dev-dependencies]
-coverage = "^5.4"
-detect-secrets = "1.0.3"
-myst-parser = "^0.15"
-pre-commit = "^2.10"
-pytest = "^6.2"
-pytest-mock = "^3.5"
-toml = "^0.10"
+[project.urls]
+Homepage = "https://github.com/ukgovdatascience/govuk-tech-docs-sphinx-theme"
+Repository = "https://github.com/ukgovdatascience/govuk-tech-docs-sphinx-theme"
+Documentation = "https://ukgovdatascience.github.io/govuk-tech-docs-sphinx-theme"
 
 [build-system]
-requires = ["poetry-core>=1.0.0"]
-build-backend = "poetry.core.masonry.api"
+requires = ["uv_build>=0.12.23,<0.13.0"]
+build-backend = "uv_build"
 
 # `coverage` configurations
 [tool.coverage.run]
@@ -47,9 +39,19 @@ exclude_lines = [
     "if __name__ == .__main__.:"
 ]
 
-# `isort` configurations
-[tool.isort]
-profile = "black"
+# `ruff` configurations
+[tool.ruff]
+line-length = 88
+
+[tool.ruff.format]
+# Only format Python files, not the code examples in the documentation
+exclude = ["*.md"]
+
+[tool.ruff.lint]
+select = ["C90", "E", "F", "I", "W"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 9
 
 # `pytest` configurations
 [tool.pyproject.toml_options]
@@ -60,4 +62,16 @@ addopts = [
 doctest_optionflags = "NORMALIZE_WHITESPACE"
 testpaths = [
     "./tests"
+]
+
+[dependency-groups]
+dev = [
+    "coverage>=7.18.1",
+    "detect-secrets>=1.5.0",
+    "myst-parser>=5.2.1",
+    "pre-commit>=4.7.0",
+    "pytest>=9.2.0",
+    "pytest-mock>=3.17.0",
+    "ruff>=0.17.8",
+    "toml>=0.10.2",
 ]

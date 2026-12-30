@@ -1,6 +1,7 @@
+from typing import List
+
 from docutils import nodes
 from docutils.parsers.rst import Directive
-from typing import List
 
 
 class NotificationBanner(Directive):
